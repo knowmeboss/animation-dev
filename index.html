@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animation Dev - Button Effects</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary:#1e3a8a;
+  --secondary:#3b82f6;
+  --glow:#60a5fa;
+  --bg:#0f172a;
+  --text:#f1f5f9;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; font-family:'Inter',sans-serif; }
+body { background:var(--bg); color:var(--text); }
+header { display:flex; justify-content:space-between; align-items:center; padding:1rem 2rem; background:#111827; box-shadow:0 4px 12px rgba(0,0,0,0.5);}
+header h1 { color: var(--secondary); font-size:1.8rem; font-weight:600; }
+main { padding:2rem; max-width:1400px; margin:auto; }
+h2 { font-size:1.5rem; margin:1.5rem 0; color:var(--secondary); }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1.5rem; }
+.effect-card { position:relative; padding:2rem 1rem; text-align:center; border-radius:12px; background:#111827; box-shadow:0 0 10px rgba(0,0,0,0.4); transition:transform 0.3s; }
+.effect-card:hover { transform: translateY(-5px); }
+button.effect-btn { padding:0.8rem 1.5rem; font-size:1rem; font-weight:600; border:none; border-radius:8px; cursor:pointer; position:relative; overflow:hidden; transition:all 0.3s; background: var(--primary); color:#fff; box-shadow:0 0 10px var(--glow); }
+/* ---------- CSS-Only Effects ---------- */
+.color-shift:hover { background: linear-gradient(90deg,#3b82f6,#60a5fa); color:#fff; }
+.gradient-sweep { background: linear-gradient(90deg,#3b82f6,#60a5fa); background-size:200% 100%; transition:background-position 0.5s; }
+.gradient-sweep:hover { background-position:100% 0; }
+.glow-pulse:hover { box-shadow:0 0 15px var(--glow), 0 0 25px var(--secondary);}
+.scale-up:hover { transform: scale(1.1); }
+.scale-down:hover { transform: scale(0.95); }
+.shadow-lift:hover { box-shadow:0 8px 20px rgba(0,0,0,0.7);}
+.border-reveal { border: 2px solid transparent; }
+.border-reveal:hover { border:2px solid var(--secondary); }
+.text-fade { color:#fff; transition:color 0.4s;}
+.text-fade:hover { color:var(--secondary);}
+.underline-slide { border-bottom:2px solid transparent; transition: border-color 0.4s;}
+.underline-slide:hover { border-bottom:2px solid var(--secondary);}
+.corner-morph { border-radius:8px; transition:border-radius 0.4s;}
+.corner-morph:hover { border-radius:50%;}
+.opacity-fade { opacity:1; transition:opacity 0.4s;}
+.opacity-fade:hover { opacity:0.7;}
+
+/* ---------- Microinteractions ---------- */
+.ripple { position: relative; overflow: hidden; }
+.ripple:after { content:""; position:absolute; width:100px; height:100px; background:rgba(255,255,255,0.3); display:block; border-radius:50%; transform:scale(0); opacity:0; pointer-events:none; transition:transform 0.5s, opacity 1s; }
+.ripple:active:after { transform:scale(4); opacity:1; transition:0s; }
+.typing-dots::after { content:"..."; animation:blink 1s steps(3) infinite; }
+@keyframes blink { 0%,20% {opacity:0} 40%,100% {opacity:1} }
+.loading-spinner { border:3px solid rgba(255,255,255,0.2); border-top:3px solid var(--secondary); border-radius:50%; width:24px; height:24px; animation:spin 1s linear infinite; display:inline-block; }
+@keyframes spin { 0% {transform:rotate(0deg);} 100% {transform:rotate(360deg);} }
+.bounce-entry { animation:bounce 0.6s; }
+@keyframes bounce { 0%{transform:translateY(-20px);} 50%{transform:translateY(5px);} 100%{transform:translateY(0);} }
+.shake-hover:hover { animation:shake 0.5s; }
+@keyframes shake { 0%{transform:translateX(0);} 25%{transform:translateX(-5px);} 50%{transform:translateX(5px);} 75%{transform:translateX(-5px);} 100%{transform:translateX(0);} }
+.flip-animation:hover { transform: rotateY(180deg); }
+.bounce-hover:hover { animation:bounce 0.5s; }
+.magnetic-pull { transition: transform 0.2s; }
+.magnetic-pull:hover { transform: scale(1.1) translateY(-5px); }
+
+/* ---------- Emotionally Intelligent ---------- */
+.mood-shift:hover { background: linear-gradient(90deg,#f97316,#facc15); }
+.joyful-bounce:hover { transform: translateY(-10px); animation:bounce 0.6s;}
+.rounded-reveal:hover { border-radius:50%; }
+.aura-trail { position:relative; }
+.aura-trail:hover::before { content:""; position:absolute; top:-10px; left:-10px; right:-10px; bottom:-10px; background:rgba(96,165,250,0.3); border-radius:50%; animation:pulse 1s infinite; }
+@keyframes pulse { 0%{opacity:0.4;}50%{opacity:1;}100%{opacity:0.4;} }
+
+/* ---------- Copy Button ---------- */
+.copy-btn { margin-top:1rem; padding:0.4rem 0.8rem; font-size:0.85rem; border:none; border-radius:6px; cursor:pointer; background: var(--secondary); color:#fff; transition:all 0.3s; }
+.copy-btn:hover { background: var(--glow); }
+.copied-msg { position:absolute; top:5px; right:10px; font-size:0.8rem; color:#60a5fa; display:none; }
+</style>
+</head>
+<body>
+<header>
+<h1>Animation Dev</h1>
+</header>
+<main>
+
+<h2>Visual & Tactile Feedback Effects</h2>
+<div class="grid">
+  <div class="effect-card"><button class="effect-btn color-shift">Color Shift</button><button class="copy-btn" data-css="background: linear-gradient(90deg,#3b82f6,#60a5fa);">Copy CSS</button><span class="copied-msg">Copied!</span></div>
+  <div class="effect-card"><button class="effect-btn gradient-sweep">Gradient Sweep</button><button class="copy-btn" data-css="background: linear-gradient(90deg,#3b82f6,#60a5fa); background-size:200% 100%; transition:background-position 0.5s;">Copy CSS</button><span class="copied-msg">Copied!</span></div>
+  <div class="effect-card"><button class="effect-btn glow-pulse">Glow Pulse</button><button class="copy-btn" data-css="box-shadow:0 0 15px #60a5fa, 0 0 25px #3b82f6;">Copy CSS</button><span class="copied-msg">Copied!</span></div>
+  <div class="effect-card"><button class="effect-btn scale-up">Scale Up</button><button class="copy-btn" data-css="transform: scale(1.1);">Copy CSS</button><span class="copied-msg">Copied!</span></div>
+  <div class="effect-card"><button class="effect-btn scale-down">Scale Down</button><button class="copy-btn" data-css="transform: scale(0.95);">Copy CSS</button><span class="copied-msg">Copied!</span></div>
+  <div class="effect-card"><button class="effect-btn shadow-lift">Shadow Lift</button><button class="copy-btn" data-css="box-shadow:0 8px 20px rgba(0,0,0,0.7);">Copy CSS</button><span class="copied-msg">Copied!</span></div>
+  <div class="effect-card"><button class="effect-btn border-reveal">Border Reveal</button><button class="copy-btn" data-css="border:2px solid var(--secondary);">Copy CSS</button><span class="copied-msg">Copied!</span></div>
+  <div class="effect-card"><button class="effect-btn text-fade">Text Color Fade</button><button class="copy-btn" data-css="color: var(--secondary);">Copy CSS</button><span class="copied-msg">Copied!</span></div>
+  <div class="effect-card"><button class="effect-btn underline-slide">Underline Slide</button><button class="copy-btn" data-css="border-bottom:2px solid var(--secondary);">Copy CSS</button><span class="copied-msg">Copied!</span></div>
+  <div class="effect-card"><button class="effect-btn corner-morph">Corner Morph</button><button class="copy-btn" data-css="border-radius:50%;">Copy CSS</button><span class="copied-msg">Copied!</span></div>
+  <div class="effect-card"><button class="effect-btn opacity-fade">Opacity Fade</button><button class="copy-btn" data-css="opacity:0.7;">Copy CSS</button><span class="copied-msg">Copied!</span></div>
+</div>
+
+<h2>Microinteractions</h2>
+<div class="grid">
+  <div class="effect-card"><button class="effect-btn ripple ripple">Ripple Effect</button><button class="copy-btn" data-css="position: relative; overflow:hidden;">Copy CSS</button><span class="copied-msg">Copied!</span></div>
+  <div class="effect-card"><button class="effect-btn typing-dots">Typing Dots</button><button class="copy-btn" data-css="animation:blink 1s steps(3) infinite;">Copy CSS</button><span class="copied-msg">Copied!</span></div>
+  <div class="effect-card"><button class="effect-btn loading-spinner">Loading Spinner</button><button class="copy-btn" data-css="border-radius:50%; animation:spin 1s linear infinite;">Copy CSS</button><span class="copied-msg">Copied!</span></div>
+  <div class="effect-card"><button class="effect-btn bounce-entry">Bounce Entry</button><button class="copy-btn" data-css="animation:bounce 0.6s;">Copy CSS</button><span class="copied-msg">Copied!</span></div>
+  <div class="effect-card"><button class="effect-btn flip-animation">Flip Animation</button><button class="copy-btn" data-css="transform: rotateY(180deg);">Copy CSS</button><span class="copied-msg">Copied!</span></div>
+  <div class="effect-card"><button class="effect-btn shake-hover">Shake on Hover</button><button class="copy-btn" data-css="animation:shake 0.5s;">Copy CSS</button><span class="copied-msg">Copied!</span></div>
+  <div class="effect-card"><button class="effect-btn magnetic-pull">Magnetic Pull</button><button class="copy-btn" data-css="transform: scale(1.1) translateY(-5px);">Copy CSS</button><span class="copied-msg">Copied!</span></div>
+</div>
+
+<h2>Emotionally Intelligent Effects</h2>
+<div class="grid">
+  <div class="effect-card"><button class="effect-btn mood-shift">Mood Shift</button><button class="copy-btn" data-css="background: linear-gradient(90deg,#f97316,#facc15);">Copy CSS</button><span class="copied-msg">Copied!</span></div>
+  <div class="effect-card"><button class="effect-btn joyful-bounce">Joyful Bounce</button><button class="copy-btn" data-css="transform: translateY(-10px); animation:bounce 0.6s;">Copy CSS</button><span class="copied-msg">Copied!</span></div>
+  <div class="effect-card"><button class="effect-btn rounded-reveal">Rounded Reveal</button><button class="copy-btn" data-css="border-radius:50%;">Copy CSS</button><span class="copied-msg">Copied!</span></div>
+  <div class="effect-card"><button class="effect-btn aura-trail aura-trail">Aura Trail</button><button class="copy-btn" data-css="position:relative;">Copy CSS</button><span class="copied-msg">Copied!</span></div>
+</div>
+
+</main>
+
+<script>
+const copyButtons = document.querySelectorAll('.copy-btn');
+copyButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const css = btn.getAttribute('data-css');
+    navigator.clipboard.writeText(css).then(() => {
+      const msg = btn.nextElementSibling;
+      msg.style.display = 'inline';
+      setTimeout(()=> msg.style.display='none',1000);
+    });
+  });
+});
+</script>
+</body>
+</html>
